@@ -17,6 +17,11 @@ RECIPE = (
     "Add 0.5g salt to mute bitterness; dilute 1:1 with water over ice."
 )
 
+# The brief caps the entry at 180 characters; fail loudly rather than
+# emit an over-length recipe if the text is ever edited past the cap.
+MAX_RECIPE_CHARS = 180
+assert len(RECIPE) <= MAX_RECIPE_CHARS, len(RECIPE)
+
 
 def write_entry() -> Path:
     destination = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
