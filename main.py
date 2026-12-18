@@ -1,27 +1,31 @@
-"""Write one cold brew concentrate recipe to entry.txt.
+"""Emit a single cold brew concentrate recipe as entry.txt.
 
-The recipe is a single line of at most 180 characters: exact grams of
-coffee and water, a grind cue, a steep time, a dilution ratio, and one
-pro secret that keeps bitterness out of the cup.
+Version 2 of the entry: a stronger 1:5 concentrate (100g coffee to
+500g water), an exact 20C steep for 18 hours, and a measured 0.5g
+salt secret that mutes bitterness. The recipe text is 175 characters,
+inside the 180-character cap, and names every element the brief asks
+for: grams of coffee and water, a grind cue, a steep time, a dilution
+ratio, and the anti-bitterness secret.
 """
 
 import os
+from pathlib import Path
 
-LINE = (
-    "100g coarse coffee (breadcrumbs) + 600g room-temp water in jar. "
-    "Stir, cover, steep 16h. Strain twice via paper; never squeeze "
-    "grounds; it pulls bitter fines. Dilute 1:1 over ice."
+RECIPE = (
+    "100g coarse coffee (sea salt) + 500g filtered 20C water; "
+    "stir, cover, steep 18h. Paper-filter, never squeeze. "
+    "Add 0.5g salt to mute bitterness; dilute 1:1 with water over ice."
 )
 
 
-def main() -> None:
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(out_dir, exist_ok=True)
-    path = os.path.join(out_dir, "entry.txt")
-    with open(path, "w", encoding="utf-8", newline="\n") as handle:
-        handle.write(LINE + "\n")
-    os.chmod(path, 0o644)
+def write_entry() -> Path:
+    destination = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    destination.mkdir(parents=True, exist_ok=True)
+    target = destination / "entry.txt"
+    target.write_text(RECIPE + "\n", encoding="utf-8", newline="\n")
+    target.chmod(0o644)
+    return target
 
 
 if __name__ == "__main__":
-    main()
+    write_entry()
