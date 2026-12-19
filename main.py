@@ -1,26 +1,27 @@
 """Emit a single cold brew concentrate recipe as entry.txt.
 
-Version 2 of the entry: a stronger 1:5 concentrate (100g coffee to
-500g water), an exact 20C steep for 18 hours, and a measured 0.5g
-salt secret that mutes bitterness. The recipe text is 175 characters,
-inside the 180-character cap, and names every element the brief asks
-for: grams of coffee and water, a grind cue, a steep time, a dilution
-ratio, and the anti-bitterness secret.
+Version 3 of the entry. It fixes the three weaknesses of version 2:
+the confusing "(sea salt)" grind cue is gone, the measured 0.5g salt
+is dissolved in the steep water first (with its purpose stated)
+instead of being added after filtering, and the steep location is
+named (fridge) for clarity. The 1:5 ratio is stated outright.
 """
 
 import os
 from pathlib import Path
 
 RECIPE = (
-    "100g coarse coffee (sea salt) + 500g filtered 20C water; "
-    "stir, cover, steep 18h. Paper-filter, never squeeze. "
-    "Add 0.5g salt to mute bitterness; dilute 1:1 with water over ice."
+    "100g coarse coffee + 500g filtered 20C water (1:5), "
+    "0.5g salt dissolved first to mute bitterness; "
+    "stir, cover, fridge-steep 18h. "
+    "Paper-filter, never squeeze; dilute 1:1 over ice."
 )
 
 # The brief caps the entry at 180 characters; fail loudly rather than
 # emit an over-length recipe if the text is ever edited past the cap.
 MAX_RECIPE_CHARS = 180
-assert len(RECIPE) <= MAX_RECIPE_CHARS, len(RECIPE)
+MIN_RECIPE_CHARS = 1
+assert MIN_RECIPE_CHARS <= len(RECIPE) <= MAX_RECIPE_CHARS, len(RECIPE)
 
 
 def write_entry() -> Path:
